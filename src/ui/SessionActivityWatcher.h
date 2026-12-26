@@ -45,16 +45,18 @@ class SessionActivityProbe;
  * others, a ring's sound and timers go on as before -- a locked screen is
  * a short absence, not a suspend. **The one place** that keeps the
  * windows away: at the probe's first word every visible QQuickWindow is
- * hidden, and while the session stays inactive an application event
+ * put away, and while the session stays inactive an application event
  * filter swallows the expose of any window shown meanwhile (a ring, a
- * session's window) and hides it a turn later; each one is given back at
- * the return, in the state it had.
+ * session's window) and puts it away a turn later; each one is given back
+ * at the return, in the state it had.
  *
  * **Deliberately hide(), not a minimise nor a stopped animation**: a
  * hidden window is the one state in which Qt Quick's render loop is sure
  * to stop asking for frames, so no GL call reaches a display that has
  * stopped answering -- which would block this thread inside the swap. A
  * frame already on its way when the word arrives is the residual risk.
+ * **Wayland stays mapped** (unmapping would lose screen and place): updates are
+ * swallowed while inactive and an expose sent at the return resumes drawing.
  * **The expose swallowed, not the show**: a window hidden from its own
  * show event is exposed all the same and draws its first frames, while a
  * window whose expose never arrives draws none. **Nor its update
@@ -140,11 +142,11 @@ private:
   /** @brief Runs whenActive()'s waiting acts, in the order asked, those whose context still exists. */
   void runWaitingActs();
 
-  /** @brief Hides every visible QQuickWindow and starts swallowing new exposes. */
+  /** @brief Puts every visible QQuickWindow away (hidden, or kept mapped on Wayland) and starts swallowing new exposes. */
   void putAwayWindows();
 
   /**
-   * @brief Remembers window and hides it a turn later.
+   * @brief Remembers window and puts it away a turn later; on Wayland it stays mapped.
    *
    * **Queued, not at once**: the window is still inside its own show and
    * expose; the hide runs once the platform's code delivering them has
@@ -152,7 +154,7 @@ private:
    */
   void putAwayLater( QQuickWindow* window );
 
-  /** @brief Stops swallowing exposes and shows again each window put away that still exists. */
+  /** @brief Stops swallowing exposes and gives back each put-away window that still exists. */
   void giveBackWindows();
 
   SessionActivityProbe& m_probe;

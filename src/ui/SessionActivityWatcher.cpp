@@ -26,11 +26,24 @@
 #include "Log.h"
 #include "SessionActivityProbe.h"
 
+#include <QCoreApplication>
 #include <QEvent>
+#include <QExposeEvent>
 #include <QGuiApplication>
 #include <QQuickWindow>
+#include <QRegion>
 
 #include <utility>
+
+namespace
+{
+
+bool keepsWindowsMapped()
+{
+  return QGuiApplication::platformName().startsWith( QLatin1String( "wayland" ) );
+}
+
+}
 
 SessionActivityWatcher::SessionActivityWatcher( SessionActivityProbe& probe, QObject* parent )
  : QObject( parent ),
@@ -142,6 +155,7 @@ void SessionActivityWatcher::runWaitingActs()
 
 void SessionActivityWatcher::putAwayWindows()
 {
+  const bool hide = !keepsWindowsMapped();
   qApp->installEventFilter( this );
   for( QWindow* window : QGuiApplication::topLevelWindows() )
   {
@@ -149,7 +163,8 @@ void SessionActivityWatcher::putAwayWindows()
     if( !quick_window || !quick_window->isVisible() )
       continue; // a widget's window, or one already in the tray
     m_putAway.append( quick_window );
-    quick_window->setVisible( false );
+    if( hide )
+      quick_window->setVisible( false );
   }
 }
 
@@ -157,6 +172,8 @@ void SessionActivityWatcher::putAwayLater( QQuickWindow* window )
 {
   if( !m_putAway.contains( window ) )
     m_putAway.append( window );
+  if( keepsWindowsMapped() )
+    return; // Wayland stays mapped: swallow the expose without hiding.
   QMetaObject::invokeMethod( this, [ this, window = QPointer<QQuickWindow>( window ) ]()
   {
     if( window && !m_sessionActive )
@@ -168,10 +185,21 @@ void SessionActivityWatcher::giveBackWindows()
 {
   qApp->removeEventFilter( this );
   const QList<QPointer<QQuickWindow>> put_away = std::exchange( m_putAway, {} );
+  const bool keep_mapped = keepsWindowsMapped();
   for( const QPointer<QQuickWindow>& window : put_away )
   {
     if( !window )
       continue; // gone meanwhile: a ring that ended, a session over
+    if( keep_mapped )
+    {
+      // Wayland: a synthetic expose resumes drawing without remapping.
+      if( window->isVisible() && window->isExposed() && !window->windowStates().testFlag( Qt::WindowMinimized ) )
+      {
+        QExposeEvent expose( QRegion( 0, 0, window->width(), window->height() ) );
+        QCoreApplication::sendEvent( window, &expose );
+      }
+      continue;
+    }
     if( window->isVisible() )
       window->setVisible( false ); // its expose swallowed before its hide could run: shown anew, it is exposed anew
     // setVisible(), not show(): show() may pick the platform's default state, setVisible() keeps the window's own (minimised, maximised).
