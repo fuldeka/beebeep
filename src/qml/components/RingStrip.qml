@@ -60,7 +60,7 @@ Rectangle
   signal answered()
   signal cancelled()
 
-  readonly property real topInset: SafeArea.margins.top
+  readonly property real topInset: formFactor.isTouch ? SafeArea.margins.top : 0
   /** A phone's width: the buttons go under the line. */
   readonly property bool narrow: width < 520
 

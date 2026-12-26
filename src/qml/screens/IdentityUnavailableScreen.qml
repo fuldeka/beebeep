@@ -43,17 +43,17 @@ Item
   Flickable
   {
     anchors.fill: parent
-    anchors.leftMargin: identity_unavailable_screen.SafeArea.margins.left
-    anchors.rightMargin: identity_unavailable_screen.SafeArea.margins.right
+    anchors.leftMargin: formFactor.isTouch ? identity_unavailable_screen.SafeArea.margins.left : 0
+    anchors.rightMargin: formFactor.isTouch ? identity_unavailable_screen.SafeArea.margins.right : 0
     contentWidth: width
-    contentHeight: content_column.implicitHeight + 48 + identity_unavailable_screen.SafeArea.margins.top + identity_unavailable_screen.SafeArea.margins.bottom
+    contentHeight: content_column.implicitHeight + 48 + ( formFactor.isTouch ? identity_unavailable_screen.SafeArea.margins.top + identity_unavailable_screen.SafeArea.margins.bottom : 0 )
     clip: true
 
     ColumnLayout
     {
       id: content_column
       x: 16
-      y: 24 + identity_unavailable_screen.SafeArea.margins.top
+      y: 24 + ( formFactor.isTouch ? identity_unavailable_screen.SafeArea.margins.top : 0 )
       width: parent.width - 32
       spacing: 18
 

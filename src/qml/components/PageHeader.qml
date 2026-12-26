@@ -97,7 +97,7 @@ Rectangle
   // thing on screen (zero anywhere lower down) -- see ScreenHeader.qml.
   implicitHeight: page_header.alignedHeight > 0
                   ? page_header.alignedHeight
-                  : Math.max( title_column.implicitHeight, theme.touchTargetSize ) + 16 + page_header.SafeArea.margins.top
+                  : Math.max( title_column.implicitHeight, theme.touchTargetSize ) + 16 + ( formFactor.isTouch ? page_header.SafeArea.margins.top : 0 )
   color: theme.headerColor
 
   RowLayout
@@ -105,7 +105,7 @@ Rectangle
     anchors.fill: parent
     anchors.leftMargin: page_header.besideList || !page_header.hasBack ? 16 : 4
     anchors.rightMargin: 12
-    anchors.topMargin: page_header.SafeArea.margins.top
+    anchors.topMargin: formFactor.isTouch ? page_header.SafeArea.margins.top : 0
     spacing: 6
 
     IconButton

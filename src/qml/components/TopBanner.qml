@@ -66,7 +66,7 @@ Rectangle
   /** The cross was pressed: the caller closes the banner. */
   signal closed()
 
-  readonly property real topInset: SafeArea.margins.top
+  readonly property real topInset: formFactor.isTouch ? SafeArea.margins.top : 0
 
   Layout.fillWidth: true
   // The strip under the safe area: its words, or the cross's finger-high target if taller.

@@ -376,10 +376,10 @@ Popup
   // window and is there before any popup, so it never keeps a stale
   // zero (a test proves it with a picker opened before and after the
   // inset changes).
-  readonly property real insetTop: Overlay.overlay ? Overlay.overlay.SafeArea.margins.top : 0
-  readonly property real insetBottom: Overlay.overlay ? Overlay.overlay.SafeArea.margins.bottom : 0
-  readonly property real insetLeft: Overlay.overlay ? Overlay.overlay.SafeArea.margins.left : 0
-  readonly property real insetRight: Overlay.overlay ? Overlay.overlay.SafeArea.margins.right : 0
+  readonly property real insetTop: Overlay.overlay && formFactor.isTouch ? Overlay.overlay.SafeArea.margins.top : 0
+  readonly property real insetBottom: Overlay.overlay && formFactor.isTouch ? Overlay.overlay.SafeArea.margins.bottom : 0
+  readonly property real insetLeft: Overlay.overlay && formFactor.isTouch ? Overlay.overlay.SafeArea.margins.left : 0
+  readonly property real insetRight: Overlay.overlay && formFactor.isTouch ? Overlay.overlay.SafeArea.margins.right : 0
   readonly property real overlayWidth: Overlay.overlay ? Overlay.overlay.width : 360
   readonly property real overlayHeight: Overlay.overlay ? Overlay.overlay.height : 640
 

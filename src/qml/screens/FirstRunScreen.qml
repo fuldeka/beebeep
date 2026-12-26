@@ -219,10 +219,10 @@ Item
     id: start_page
     objectName: "firstRunStartPage"
     anchors.fill: parent
-    anchors.leftMargin: 16 + first_run_safe_area.SafeArea.margins.left
-    anchors.rightMargin: 16 + first_run_safe_area.SafeArea.margins.right
-    anchors.topMargin: 12 + first_run_safe_area.SafeArea.margins.top
-    anchors.bottomMargin: 16 + first_run_safe_area.SafeArea.margins.bottom
+    anchors.leftMargin: 16 + ( formFactor.isTouch ? first_run_safe_area.SafeArea.margins.left : 0 )
+    anchors.rightMargin: 16 + ( formFactor.isTouch ? first_run_safe_area.SafeArea.margins.right : 0 )
+    anchors.topMargin: 12 + ( formFactor.isTouch ? first_run_safe_area.SafeArea.margins.top : 0 )
+    anchors.bottomMargin: 16 + ( formFactor.isTouch ? first_run_safe_area.SafeArea.margins.bottom : 0 )
     visible: first_run_screen.step === 0
 
     // After the step's swap, once the page left behind has let its focus go.
@@ -321,8 +321,8 @@ Item
     anchors.bottom: wizard_bar.top
     anchors.left: parent.left
     anchors.right: parent.right
-    anchors.leftMargin: first_run_safe_area.SafeArea.margins.left
-    anchors.rightMargin: first_run_safe_area.SafeArea.margins.right
+    anchors.leftMargin: formFactor.isTouch ? first_run_safe_area.SafeArea.margins.left : 0
+    anchors.rightMargin: formFactor.isTouch ? first_run_safe_area.SafeArea.margins.right : 0
     visible: first_run_screen.step > 0
     contentWidth: width
     contentHeight: Math.max( height, content_column.implicitHeight + content_column.verticalMargins )
@@ -372,10 +372,10 @@ Item
     {
       id: content_column
 
-      readonly property real verticalMargins: 12 + 10 + first_run_safe_area.SafeArea.margins.top
+      readonly property real verticalMargins: 12 + 10 + ( formFactor.isTouch ? first_run_safe_area.SafeArea.margins.top : 0 )
 
       x: 16
-      y: 12 + first_run_safe_area.SafeArea.margins.top
+      y: 12 + ( formFactor.isTouch ? first_run_safe_area.SafeArea.margins.top : 0 )
       width: parent.width - 32
       height: flickable.contentHeight - verticalMargins
       spacing: 10

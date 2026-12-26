@@ -104,7 +104,7 @@ Item
    * browser.
    */
   readonly property real gameNoticeClearance: plugin_session_screen.showsLentView && !systemBanner.available
-    ? 8 + 12 * 2 + Math.ceil( notice_metrics.lineSpacing ) * 2 + Math.max( 8, plugin_session_screen.SafeArea.margins.bottom )
+    ? 8 + 12 * 2 + Math.ceil( notice_metrics.lineSpacing ) * 2 + Math.max( 8, formFactor.isTouch ? plugin_session_screen.SafeArea.margins.bottom : 0 )
     : 0
   // The snackbar's own measures (Shell.qml's notification_popup): 8 to the edge, a padding of 12, its text's font.
   FontMetrics

@@ -46,7 +46,7 @@ Rectangle
   signal hungUp()
   signal opened()
 
-  readonly property real topInset: SafeArea.margins.top
+  readonly property real topInset: formFactor.isTouch ? SafeArea.margins.top : 0
   // Announced when a session appears, from the one map that carries both: the id and its sentence never disagree.
   readonly property string shownSessionId: session.sessionId || ""
   onShownSessionIdChanged:

@@ -398,7 +398,7 @@ Item
       // **The one place a page over the list keeps clear of the system's bottom bar**: the tab bar's padding did it for a tab's
       // own pages, and over a phone's list there is none. A page that keeps clear of the edge itself (ScreenStack.ownsBottomEdge())
       // has the whole height. Read on the column, whose bottom edge the margin never moves.
-      anchors.bottomMargin: detail_stack.ownsBottomEdge( detail_stack.currentItem ) ? 0 : detail_column.SafeArea.margins.bottom
+      anchors.bottomMargin: detail_stack.ownsBottomEdge( detail_stack.currentItem ) ? 0 : formFactor.isTouch ? detail_column.SafeArea.margins.bottom : 0
       shown: tab_pane.current && detail_column.visible
       readableWidth: tab_pane.readableWidth
       rootHasBack: !tab_pane.wide

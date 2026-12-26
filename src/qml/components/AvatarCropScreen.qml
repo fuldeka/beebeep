@@ -109,8 +109,8 @@ Popup
       // The picture edge to edge, the words and the buttons inside the page's margins.
       readonly property real sideMargin: 16
       anchors.fill: parent
-      anchors.topMargin: 12 + avatar_crop_screen.SafeArea.margins.top
-      anchors.bottomMargin: 12 + avatar_crop_screen.SafeArea.margins.bottom
+      anchors.topMargin: 12 + ( formFactor.isTouch ? avatar_crop_screen.SafeArea.margins.top : 0 )
+      anchors.bottomMargin: 12 + ( formFactor.isTouch ? avatar_crop_screen.SafeArea.margins.bottom : 0 )
       spacing: 12
 
       Label
@@ -118,8 +118,8 @@ Popup
         id: title_label
         textFormat: Text.PlainText
         Layout.fillWidth: true
-        Layout.leftMargin: parent.sideMargin + avatar_crop_screen.SafeArea.margins.left
-        Layout.rightMargin: parent.sideMargin + avatar_crop_screen.SafeArea.margins.right
+        Layout.leftMargin: parent.sideMargin + ( formFactor.isTouch ? avatar_crop_screen.SafeArea.margins.left : 0 )
+        Layout.rightMargin: parent.sideMargin + ( formFactor.isTouch ? avatar_crop_screen.SafeArea.margins.right : 0 )
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
         text: qsTr( "Move and scale" )
@@ -205,8 +205,7 @@ Popup
             id: dim_canvas
             anchors.fill: parent
             Accessible.ignored: true
-            onWidthChanged: dim_canvas.requestPaint()
-            onHeightChanged: dim_canvas.requestPaint()
+            onVisibleChanged: if( visible ) dim_canvas.requestPaint()
             onPaint:
             {
               const context = dim_canvas.getContext( "2d" )
@@ -281,8 +280,8 @@ Popup
       PinnedActionBar
       {
         Layout.fillWidth: true
-        Layout.leftMargin: parent.sideMargin + avatar_crop_screen.SafeArea.margins.left
-        Layout.rightMargin: parent.sideMargin + avatar_crop_screen.SafeArea.margins.right
+        Layout.leftMargin: parent.sideMargin + ( formFactor.isTouch ? avatar_crop_screen.SafeArea.margins.left : 0 )
+        Layout.rightMargin: parent.sideMargin + ( formFactor.isTouch ? avatar_crop_screen.SafeArea.margins.right : 0 )
         keepsClearOfEdges: false
         readableWidth: 480
 

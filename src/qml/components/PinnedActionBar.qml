@@ -101,7 +101,7 @@ Item
   readonly property real c_bottomPadding: 10
 
   /** The system's insets where the bar stands: what inset_reader reads. */
-  readonly property real bottomInset: keepsClearOfEdges ? inset_reader.SafeArea.margins.bottom : 0
+  readonly property real bottomInset: keepsClearOfEdges && formFactor.isTouch ? inset_reader.SafeArea.margins.bottom : 0
 
   // The page this bar stands on keeps clear of the window's bottom edge through the bar: it says so to its stack
   // (ScreenStack.bottomEdgeOwners), which then leaves the page the whole height down to the edge, the bar's corners and inset its own.
@@ -131,8 +131,8 @@ Item
     if( pinned_action_bar.ownerStack )
       pinned_action_bar.ownerStack.bottomEdgeOwners = pinned_action_bar.ownerStack.bottomEdgeOwners.filter( ( page ) => page !== pinned_action_bar.ownerPage )
   }
-  readonly property real leftMargin: keepsClearOfEdges ? Math.max( c_sideMargin, inset_reader.SafeArea.margins.left ) : 0
-  readonly property real rightMargin: keepsClearOfEdges ? Math.max( c_sideMargin, inset_reader.SafeArea.margins.right ) : 0
+  readonly property real leftMargin: keepsClearOfEdges && formFactor.isTouch ? Math.max( c_sideMargin, inset_reader.SafeArea.margins.left ) : 0
+  readonly property real rightMargin: keepsClearOfEdges && formFactor.isTouch ? Math.max( c_sideMargin, inset_reader.SafeArea.margins.right ) : 0
   /** Above the buttons. */
   readonly property real topPadding: keepsClearOfEdges ? 8 : 0
 

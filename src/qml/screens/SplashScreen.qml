@@ -276,7 +276,7 @@ Rectangle
     anchors.bottom: parent.bottom
     // Clear of the home indicator / gesture handle on an edge-to-edge
     // phone window; zero on the desktop.
-    anchors.bottomMargin: 26 + splash_screen.SafeArea.margins.bottom
+    anchors.bottomMargin: 26 + ( formFactor.isTouch ? splash_screen.SafeArea.margins.bottom : 0 )
     spacing: 14
 
     // Five small cells and a light running along them: the cell at its

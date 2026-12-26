@@ -81,10 +81,10 @@ Item
     anchors.bottom: restore_bar.top
     anchors.left: parent.left
     anchors.right: parent.right
-    anchors.leftMargin: restore_safe_area.SafeArea.margins.left
-    anchors.rightMargin: restore_safe_area.SafeArea.margins.right
+    anchors.leftMargin: formFactor.isTouch ? restore_safe_area.SafeArea.margins.left : 0
+    anchors.rightMargin: formFactor.isTouch ? restore_safe_area.SafeArea.margins.right : 0
     contentWidth: width
-    contentHeight: content_column.implicitHeight + 48 + restore_safe_area.SafeArea.margins.top
+    contentHeight: content_column.implicitHeight + 48 + ( formFactor.isTouch ? restore_safe_area.SafeArea.margins.top : 0 )
     clip: true
     ScrollBar.vertical: PageScrollBar { flickable: flickable }
 
@@ -92,7 +92,7 @@ Item
     {
       id: content_column
       x: 16
-      y: 24 + restore_safe_area.SafeArea.margins.top
+      y: 24 + ( formFactor.isTouch ? restore_safe_area.SafeArea.margins.top : 0 )
       width: parent.width - 32
       spacing: 18
 

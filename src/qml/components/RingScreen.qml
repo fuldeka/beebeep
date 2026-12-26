@@ -97,10 +97,10 @@ FocusScope
   ColumnLayout
   {
     anchors.fill: parent
-    anchors.topMargin: ( ring_screen.compact ? 16 : 48 ) + ring_screen.SafeArea.margins.top
-    anchors.bottomMargin: ( ring_screen.compact ? 16 : 48 ) + ring_screen.SafeArea.margins.bottom
-    anchors.leftMargin: 24 + ring_screen.SafeArea.margins.left
-    anchors.rightMargin: 24 + ring_screen.SafeArea.margins.right
+    anchors.topMargin: ( ring_screen.compact ? 16 : 48 ) + ( formFactor.isTouch ? ring_screen.SafeArea.margins.top : 0 )
+    anchors.bottomMargin: ( ring_screen.compact ? 16 : 48 ) + ( formFactor.isTouch ? ring_screen.SafeArea.margins.bottom : 0 )
+    anchors.leftMargin: 24 + ( formFactor.isTouch ? ring_screen.SafeArea.margins.left : 0 )
+    anchors.rightMargin: 24 + ( formFactor.isTouch ? ring_screen.SafeArea.margins.right : 0 )
     spacing: 12
 
     // Who: the avatar over the words, or beside them on a turned phone.

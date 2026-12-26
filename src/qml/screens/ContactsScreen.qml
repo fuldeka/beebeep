@@ -350,8 +350,8 @@ Item
   {
     id: low_room
     objectName: "lowRoom"
-    height: contacts_screen.height - page_edges.SafeArea.margins.top
-    needed: users_header.naturalTitleHeight - users_header.SafeArea.margins.top + users_header.contentHeightBelow + 56 + theme.avatarListSize + 20 // the field and one row
+    height: contacts_screen.height - ( formFactor.isTouch ? page_edges.SafeArea.margins.top : 0 )
+    needed: users_header.naturalTitleHeight - ( formFactor.isTouch ? users_header.SafeArea.margins.top : 0 ) + users_header.contentHeightBelow + 56 + theme.avatarListSize + 20 // the field and one row
   }
   Item { id: page_edges; anchors.fill: parent } // its safe area is the page's, which the header's own margin is not once moved
   readonly property bool searchAlone: low_room.stage > 0 && !!contacts_list_view.headerItem && contacts_list_view.headerItem.shown && !contacts_screen.selecting
@@ -359,7 +359,7 @@ Item
   ColumnLayout
   {
     anchors.fill: parent
-    anchors.topMargin: contacts_screen.searchAlone ? page_edges.SafeArea.margins.top : 0
+    anchors.topMargin: contacts_screen.searchAlone && formFactor.isTouch ? page_edges.SafeArea.margins.top : 0
     spacing: 0
 
     ScreenHeader

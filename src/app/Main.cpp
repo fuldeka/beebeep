@@ -267,10 +267,14 @@
 #include <QProcess>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QQuickItem>
 #include <QQuickWindow>
+#include <QSet>
 #include <QSettings>
 #include <QUrl>
 #include <QWindow>
+
+#include <QtQuick/private/qquicktext_p.h>
 
 #include <memory>
 #include <algorithm>
@@ -310,6 +314,44 @@ Q_IMPORT_PLUGIN( ScreenSharePlugin )
 
 namespace
 {
+
+/** @brief Clears ItemObservesViewport from empty Text items; Qt leaves it set, so hidden empty labels make every resize walk the item tree. */
+class EmptyTextViewportObserverGuard : public QObject
+{
+public:
+  using QObject::QObject;
+
+  void watchWindow( QQuickWindow* window )
+  {
+    if( window )
+      watchItem( window->contentItem() );
+  }
+
+private:
+  void watchItem( QQuickItem* item )
+  {
+    if( !item || m_watched.contains( item ) )
+      return;
+    m_watched.insert( item );
+    if( auto* text = qobject_cast<QQuickText*>( item ) )
+    {
+      if( text->text().isEmpty() )
+        text->setFlag( QQuickItem::ItemObservesViewport, false );
+    }
+    connect( item, &QObject::destroyed, this, [ this, item ]() { m_watched.remove( item ); } );
+    connect( item, &QQuickItem::childrenChanged, this, [ this, item ]()
+    {
+      const QList<QQuickItem*> children = item->childItems();
+      for( QQuickItem* child : children )
+        watchItem( child );
+    } );
+    const QList<QQuickItem*> children = item->childItems();
+    for( QQuickItem* child : children )
+      watchItem( child );
+  }
+
+  QSet<QQuickItem*> m_watched;
+};
 
 /**
  * @brief The program and its arguments to start once this run has ended entirely (a separate identity); none by default.
@@ -1528,6 +1570,13 @@ int runBeeBEEP( int argc, char* argv[] )
 #endif
   QmlRemoteRefusingAccessManagerFactory qml_network_factory; // before the engine: it must outlive it
   QQmlApplicationEngine qml_engine;
+  EmptyTextViewportObserverGuard empty_text_viewport_observer_guard;
+  QObject::connect( &qml_engine, &QQmlApplicationEngine::objectCreated, &empty_text_viewport_observer_guard,
+                    [ &empty_text_viewport_observer_guard ]( QObject* object, const QUrl& )
+  {
+    if( auto* window = qobject_cast<QQuickWindow*>( object ) )
+      empty_text_viewport_observer_guard.watchWindow( window );
+  } );
   // Nothing of ours loads from a network through QML: a request is markup that slipped into a text, refused.
   qml_engine.setNetworkAccessManagerFactory( &qml_network_factory );
   qml_engine.addImageProvider( QStringLiteral( "useravatar" ), new UserAvatarImageProvider( core_client ) );

@@ -481,7 +481,7 @@ Item
   readonly property bool archiveHasPlace: shell.usesRail && !formFactor.isTouch && sideBar.archiveWanted && shell.hasArchive
   readonly property bool beepHasPlace: shell.usesRail && !formFactor.isTouch && sideBar.beepWanted && chatListModel.hasDefaultChat
   readonly property int asideCount: ( shell.archiveHasPlace ? 1 : 0 ) + ( shell.beepHasPlace ? 1 : 0 )
-  readonly property real railHeight: shell.height - shell_safe_area.SafeArea.margins.top - shell_safe_area.SafeArea.margins.bottom
+  readonly property real railHeight: shell.height - ( formFactor.isTouch ? shell_safe_area.SafeArea.margins.top + shell_safe_area.SafeArea.margins.bottom : 0 )
   readonly property bool railShowsBee: sideBar.hasRoomForBee( shell.railHeight, theme.touchTargetSize, shell.screens.length, shell.asideCount )
   readonly property bool asidesFit: sideBar.hasRoomForIcons( shell.railHeight, theme.touchTargetSize, shell.screens.length, shell.asideCount )
   /** "archive", "beep", both or neither: one value, so that the two change together. */
@@ -1535,8 +1535,8 @@ Item
     objectName: "shellContent"
     visible: !ringController.ringFullScreen && shell.fullScreenSessionId.length === 0
     anchors.fill: parent
-    anchors.leftMargin: shell_safe_area.SafeArea.margins.left
-    anchors.rightMargin: shell_safe_area.SafeArea.margins.right
+    anchors.leftMargin: formFactor.isTouch ? shell_safe_area.SafeArea.margins.left : 0
+    anchors.rightMargin: formFactor.isTouch ? shell_safe_area.SafeArea.margins.right : 0
     spacing: 0
 
     // Side rail -- shown instead of the bottom TabBar once the window is
@@ -1571,7 +1571,7 @@ Item
         // The rail Rectangle itself fills the full height, so its color
         // already runs under the status bar; only the bee and the tabs
         // move below it.
-        anchors.topMargin: 12 + parent.SafeArea.margins.top
+        anchors.topMargin: 12 + ( formFactor.isTouch ? parent.SafeArea.margins.top : 0 )
         // None between the tabs: each is already as tall as a tap needs
         // (NavTab), the gap the eye sees is inside it.
         spacing: 0
@@ -1648,7 +1648,7 @@ Item
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: 12 + parent.SafeArea.margins.bottom
+        anchors.bottomMargin: 12 + ( formFactor.isTouch ? parent.SafeArea.margins.bottom : 0 )
         spacing: 0 // as the top column's
 
         Repeater
@@ -1853,7 +1853,7 @@ Item
         closable: true
         onClosed: topBars.close( objectName )
         critical: true
-        topInset: identity_in_use_banner.SafeArea.margins.top
+        topInset: formFactor.isTouch ? identity_in_use_banner.SafeArea.margins.top : 0
         contentMaximumWidth: shell.readableWidth
         Accessible.role: Accessible.AlertMessage
         Accessible.name: identity_in_use_banner.title + ". " + identity_in_use_banner.text
@@ -2100,7 +2100,7 @@ Item
         moreStates: shell.moreStatesBeside( objectName )
         closable: true
         onClosed: topBars.close( objectName )
-        topInset: cache_unavailable_banner.SafeArea.margins.top
+        topInset: formFactor.isTouch ? cache_unavailable_banner.SafeArea.margins.top : 0
         contentMaximumWidth: shell.readableWidth
         Accessible.role: Accessible.AlertMessage
         Accessible.name: cache_unavailable_banner.text
@@ -2131,7 +2131,7 @@ Item
         closable: true
         onClosed: topBars.close( objectName )
         warning: true
-        topInset: local_network_banner.SafeArea.margins.top
+        topInset: formFactor.isTouch ? local_network_banner.SafeArea.margins.top : 0
         contentMaximumWidth: shell.readableWidth
         Accessible.role: Accessible.AlertMessage
         Accessible.name: local_network_banner.text
@@ -2248,7 +2248,7 @@ Item
         closable: true
         onClosed: topBars.close( objectName )
         warning: true
-        topInset: bluetooth_banner.SafeArea.margins.top
+        topInset: formFactor.isTouch ? bluetooth_banner.SafeArea.margins.top : 0
         contentMaximumWidth: shell.readableWidth
         Accessible.role: Accessible.AlertMessage
         Accessible.name: bluetooth_banner.text
@@ -2426,7 +2426,7 @@ Item
         readonly property bool wanted: typeof dataFolderPrivacyNotice !== "undefined" && dataFolderPrivacyNotice.due
         visible: topBars.shownBars.includes( objectName )
         warning: true
-        topInset: data_folder_not_private_notice.SafeArea.margins.top
+        topInset: formFactor.isTouch ? data_folder_not_private_notice.SafeArea.margins.top : 0
         contentMaximumWidth: shell.readableWidth
         Accessible.role: Accessible.AlertMessage
         Accessible.name: data_folder_not_private_notice.title + ". " + data_folder_not_private_notice.text
@@ -2460,7 +2460,7 @@ Item
         readonly property bool wanted: typeof keyringAbsentNotice !== "undefined" && keyringAbsentNotice.due
         visible: topBars.shownBars.includes( objectName )
         warning: true
-        topInset: keyring_absent_notice.SafeArea.margins.top
+        topInset: formFactor.isTouch ? keyring_absent_notice.SafeArea.margins.top : 0
         contentMaximumWidth: shell.readableWidth
         Accessible.role: Accessible.AlertMessage
         Accessible.name: keyring_absent_notice.title + ". " + keyring_absent_notice.text
@@ -2501,7 +2501,7 @@ Item
         objectName: "crashNoticeBanner"
         readonly property bool wanted: crashReportController.noticeShown && !shell.crashReportInFront()
         visible: topBars.shownBars.includes( objectName )
-        topInset: crash_notice_banner.SafeArea.margins.top
+        topInset: formFactor.isTouch ? crash_notice_banner.SafeArea.margins.top : 0
         contentMaximumWidth: shell.readableWidth
         Accessible.role: Accessible.AlertMessage
         Accessible.name: crash_notice_banner.text
@@ -2550,7 +2550,7 @@ Item
         objectName: "legacyImportOffer"
         readonly property bool wanted: legacyImportController.offerShown
         visible: topBars.shownBars.includes( objectName )
-        topInset: legacy_import_offer.SafeArea.margins.top
+        topInset: formFactor.isTouch ? legacy_import_offer.SafeArea.margins.top : 0
         contentMaximumWidth: shell.readableWidth
         Accessible.role: Accessible.AlertMessage
         Accessible.name: legacy_import_offer.text
@@ -2592,7 +2592,7 @@ Item
         readonly property bool wanted: typeof legacyPeersNotice !== "undefined" && legacyPeersNotice.due
         visible: topBars.shownBars.includes( objectName )
         warning: true
-        topInset: legacy_peers_banner.SafeArea.margins.top
+        topInset: formFactor.isTouch ? legacy_peers_banner.SafeArea.margins.top : 0
         contentMaximumWidth: shell.readableWidth
         Accessible.role: Accessible.AlertMessage
         Accessible.name: legacy_peers_banner.title + ". " + legacy_peers_banner.text
@@ -2638,7 +2638,7 @@ Item
         objectName: "legacyRcNotice"
         readonly property bool wanted: typeof legacyRcNotice !== "undefined" && legacyRcNotice.due
         visible: topBars.shownBars.includes( objectName )
-        topInset: legacy_rc_notice.SafeArea.margins.top
+        topInset: formFactor.isTouch ? legacy_rc_notice.SafeArea.margins.top : 0
         contentMaximumWidth: shell.readableWidth
         Accessible.role: Accessible.AlertMessage
         Accessible.name: legacy_rc_notice.title + ". " + legacy_rc_notice.text
@@ -2668,7 +2668,7 @@ Item
         objectName: "newerVersionBanner"
         readonly property bool wanted: appController.newerVersionBannerShown
         visible: topBars.shownBars.includes( objectName )
-        topInset: newer_version_banner.SafeArea.margins.top
+        topInset: formFactor.isTouch ? newer_version_banner.SafeArea.margins.top : 0
         contentMaximumWidth: shell.readableWidth
         Accessible.role: Accessible.AlertMessage
         Accessible.name: newer_version_banner.text
@@ -2713,7 +2713,7 @@ Item
         objectName: "betaNotice"
         readonly property bool wanted: typeof betaNotice !== "undefined" && betaNotice.due
         visible: topBars.shownBars.includes( objectName )
-        topInset: beta_notice.SafeArea.margins.top
+        topInset: formFactor.isTouch ? beta_notice.SafeArea.margins.top : 0
         contentMaximumWidth: shell.readableWidth
         Accessible.role: Accessible.AlertMessage
         Accessible.name: beta_notice.text
@@ -2805,7 +2805,7 @@ Item
         // column is taller than the window for a moment; a bar padded by its
         // own margin then grew by what hung out, hung out more, and the
         // window never came to rest.
-        bottomPadding: shell_safe_area.SafeArea.margins.bottom
+        bottomPadding: formFactor.isTouch ? shell_safe_area.SafeArea.margins.bottom : 0
         // NavTab marks the current tab with its own pill: Material's TabBar
         // would add its accent underline under it too, a second marker. The
         // style's ListView gets a highlight that is never drawn -- not none:
@@ -2889,9 +2889,9 @@ Item
       {
         // The header takes the top inset itself (its background to the physical edge), as every screen's.
         anchors.fill: parent
-        anchors.bottomMargin: shell_safe_area.SafeArea.margins.bottom
-        anchors.leftMargin: shell_safe_area.SafeArea.margins.left
-        anchors.rightMargin: shell_safe_area.SafeArea.margins.right
+        anchors.bottomMargin: formFactor.isTouch ? shell_safe_area.SafeArea.margins.bottom : 0
+        anchors.leftMargin: formFactor.isTouch ? shell_safe_area.SafeArea.margins.left : 0
+        anchors.rightMargin: formFactor.isTouch ? shell_safe_area.SafeArea.margins.right : 0
         sessionId: shell.fullScreenSessionId
         onLeaveRequested: shell.fullScreenSessionId = ""
       }
@@ -3103,7 +3103,7 @@ Item
     // chat's composer where the chat took the tabs' place; above the safe area otherwise.
     edgeClearance: tab_bar.visible ? tab_bar.height : 0
     bottomClearance: tab_bar.visible ? tab_bar.height : shell.chatComposerClearance
-    safeBottom: shell_safe_area.SafeArea.margins.bottom
+    safeBottom: formFactor.isTouch ? shell_safe_area.SafeArea.margins.bottom : 0
     onScreenRequested: function( screen ) { shell.showScreen( screen, {} ) }
   }
 

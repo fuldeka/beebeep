@@ -125,8 +125,8 @@ Item
     // its own padding above and below**: Material pads a drawer's top for its round corners, and a height that did not
     // count it left the last row past the window's edge. The bar is read on the overlay, which spans the window and does
     // not slide as the sheet does.
-    readonly property real insetTop: Overlay.overlay ? Overlay.overlay.SafeArea.margins.top : 0
-    readonly property real insetBottom: Overlay.overlay ? Overlay.overlay.SafeArea.margins.bottom : 0
+    readonly property real insetTop: Overlay.overlay && formFactor.isTouch ? Overlay.overlay.SafeArea.margins.top : 0
+    readonly property real insetBottom: Overlay.overlay && formFactor.isTouch ? Overlay.overlay.SafeArea.margins.bottom : 0
     topPadding: 8
     bottomPadding: 8 + insetBottom
     // Never taller than the window: a phone on its side scrolls the rows, a strip above left to close it by a tap.

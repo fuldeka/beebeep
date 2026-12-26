@@ -45,7 +45,7 @@ AbstractButton
   /** Whom the session waits for (the guests offered to continue it); empty: it is simply in progress. */
   property var waitingFor: []
 
-  readonly property real safeTop: SafeArea.margins.top
+  readonly property real safeTop: formFactor.isTouch ? SafeArea.margins.top : 0
   readonly property string sentence: mini_app_session_bar.waitingFor.length > 0
     //: The bar that brings a running mini app back on a phone, while a participant that left is offered to continue: %1 is who.
     ? qsTr( "Waiting for %1" ).arg( mini_app_session_bar.waitingFor.join( ", " ) )

@@ -2347,7 +2347,7 @@ Item
     readonly property real others: chat_column.implicitHeight - ( header_bar.visible ? header_bar.implicitHeight : 0 )
                                    - ( staged_strip.visible ? staged_strip.implicitHeight : 0 ) - ( send_row.visible ? send_row.implicitHeight + 16 : 0 )
     readonly property real fieldAtOneLine: send_row.visible ? Math.max( theme.touchTargetSize, send_row.singleLineHeight + message_text_area.topPadding + message_text_area.bottomPadding + 16 ) + 16 : 0
-    height: conversation_screen.height - chat_background.SafeArea.margins.top - chat_background.SafeArea.margins.bottom
+    height: conversation_screen.height - ( formFactor.isTouch ? chat_background.SafeArea.margins.top + chat_background.SafeArea.margins.bottom : 0 )
     needed: header + others + staged_strip.fullHeight + fieldAtOneLine + chatLine
     neededShorter: needed - staged_strip.fullHeight + staged_strip.compactHeight
   }
@@ -2370,7 +2370,7 @@ Item
     anchors.bottom: parent.bottom
     height: low_room.stage < 2 ? parent.height - anchors.bottomMargin
                                : Math.max( low_room.height, chat_column.implicitHeight )
-    anchors.bottomMargin: chat_background.SafeArea.margins.bottom
+    anchors.bottomMargin: formFactor.isTouch ? chat_background.SafeArea.margins.bottom : 0
     spacing: 0
 
     // The pushed-screen header: back chevron, the chat's avatar, its title
@@ -2383,7 +2383,7 @@ Item
       Layout.fillWidth: true
       visible: low_room.stage < 2
       // Grows by the top safe-area inset when topmost, as PageHeader.qml.
-      readonly property real naturalHeight: Math.max( header_identity_row.implicitHeight, theme.touchTargetSize ) + 16 + header_bar.SafeArea.margins.top
+      readonly property real naturalHeight: Math.max( header_identity_row.implicitHeight, theme.touchTargetSize ) + 16 + ( formFactor.isTouch ? header_bar.SafeArea.margins.top : 0 )
       // Beside the list, at least the list's title part: its strip's top line is this header's bottom line (ScreenHeader.qml).
       readonly property real alignedHeight: conversation_screen.StackView.view && conversation_screen.StackView.view.besideList
                                             ? ( conversation_screen.StackView.view.listHeaderHeight ?? 0 ) : 0
@@ -2404,7 +2404,7 @@ Item
         anchors.fill: parent
         anchors.leftMargin: 4
         anchors.rightMargin: 12
-        anchors.topMargin: header_bar.SafeArea.margins.top
+        anchors.topMargin: formFactor.isTouch ? header_bar.SafeArea.margins.top : 0
         spacing: 6
 
         // Hidden at the root of the right column on a wide window: there is

@@ -77,7 +77,7 @@ Rectangle
     // topmost thing on screen (zero anywhere lower down): the header grows
     // by the inset, so headerColor runs to the physical edge while the
     // title row stays clear of it. implicitHeight above sums this margin.
-    anchors.topMargin: 8 + screen_header.SafeArea.margins.top
+    anchors.topMargin: 8 + ( formFactor.isTouch ? screen_header.SafeArea.margins.top : 0 )
     anchors.bottomMargin: screen_header.hasStrip ? screen_header.stripPadding + 1 : 10 // + 1: the header's bottom line
     spacing: 10
     z: 1 // over the strip's band

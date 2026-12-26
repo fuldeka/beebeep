@@ -45,7 +45,7 @@ Rectangle
   signal stopped()
   signal optionToggled( string optionId, bool on )
 
-  readonly property real topInset: SafeArea.margins.top
+  readonly property real topInset: formFactor.isTouch ? SafeArea.margins.top : 0
   readonly property var options: share.options || []
   // Under this width the switches leave the first row: a phone-sized window keeps the sentence readable.
   readonly property bool narrow: width < 640

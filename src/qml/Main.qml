@@ -115,7 +115,8 @@ ThemedWindow
   // component touching a screen edge reads its own SafeArea.margins and pads
   // its content while its background runs to the physical edge, since the
   // color at the edge differs per screen and a margin on the Loader would
-  // leave a wrong-colored band.
+  // leave a wrong-colored band. Reads are gated on formFactor.isTouch: desktop
+  // insets are zero, and Qt 6.12 otherwise walks the subtree on every resize.
   // The desktop keeps a plain window: on macOS the hint would turn the title
   // bar into a client-side one.
   flags: Qt.Window | ( main_window.isMobile ? Qt.ExpandedClientAreaHint : 0 )
@@ -435,7 +436,9 @@ ThemedWindow
   SplashScreen
   {
     id: splash_screen
-    anchors.fill: parent
+    // Collapsed once gone so hidden artwork and bindings ignore window resizes.
+    width: visible ? parent.width : 0
+    height: visible ? parent.height : 0
     z: 10
     searching: main_window.shell_visible && appController.isOnline
     onlineCount: main_window.shell_visible ? userListModel.onlineCount : 0
